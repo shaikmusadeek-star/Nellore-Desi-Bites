@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nellore Desi Bites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9480f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--brand:#d9480f;--dark:#7a1f0a;--bg:#fff8f1;--card:#fff;--text:#2b1d16;--muted:#85726a;--line:#f0e2d6;--green:#1b8a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#eee;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:76px}
+.top{background:linear-gradient(135deg,var(--brand),var(--dark));color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 22px;border-radius:0 0 24px 24px}
+.top small{opacity:.85}.top h1{margin:2px 0 0;font-size:1.35rem}
+.pad{padding:18px 16px}
+h2{margin:0 0 12px;font-size:1.1rem}
+.banner{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--muted)}
+.banner b{color:var(--text);display:block}
+.card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,60,20,.06)}
+.pic{width:92px;height:92px;border-radius:14px;overflow:hidden;flex:none}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1;display:flex;flex-direction:column}
+.info h3{margin:0;font-size:1rem}.info p{margin:3px 0 8px;font-size:.8rem;color:var(--muted);line-height:1.35}
+.bot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.pr{font-weight:700}
+.veg{display:inline-block;width:12px;height:12px;border:1.5px solid var(--green);border-radius:3px;position:relative;margin-right:6px;vertical-align:-1px}
+.veg:after{content:"";position:absolute;inset:2px;background:var(--green);border-radius:50%}
+.add{border:1.5px solid var(--brand);color:var(--brand);background:#fff;font-weight:700;border-radius:10px;padding:6px 20px;cursor:pointer;font-size:.85rem}
+.qty{display:flex;align-items:center;background:var(--brand);color:#fff;border-radius:10px;overflow:hidden}
+.qty button{background:none;border:0;color:#fff;font-size:1.1rem;width:32px;height:32px;cursor:pointer}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
+.btn{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:14px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.row{display:flex;justify-content:space-between;padding:8px 0;font-size:.95rem}
+.sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px;margin-top:14px}
+.sum .t{border-top:1px dashed var(--line);margin-top:4px;padding-top:10px;font-weight:800;font-size:1.05rem}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;background:none;border:0;padding:10px 0;color:var(--muted);font-size:.72rem;cursor:pointer;position:relative}
+.nav button.on{color:var(--brand);font-weight:700}
+.nav i{display:block;font-style:normal;font-size:1.3rem}
+.badge{position:absolute;top:4px;left:56%;background:var(--brand);color:#fff;border-radius:10px;font-size:.65rem;padding:1px 6px}
+input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;margin-bottom:12px;background:#fff}
+input:focus{outline:0;border-color:var(--brand)}
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(160deg,var(--brand),var(--dark));color:#fff}
+.login .box{background:#fff;color:var(--text);border-radius:24px;padding:24px;margin-top:24px}
+.logo{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.6rem;margin:0 auto 12px;letter-spacing:-1px}
+.err{color:#c62828;font-size:.85rem;min-height:1.2em;margin-bottom:6px}
+.upi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upi a{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;text-decoration:none;color:var(--text);font-weight:600;font-size:.9rem}
+.upi a b{display:block;font-size:1.4rem;margin-bottom:2px}
+.idbox{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px dashed var(--brand);border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:700}
+.idbox button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+.ok{text-align:center;padding:40px 20px}
+.ok .tick{width:80px;height:80px;border-radius:50%;background:var(--green);color:#fff;font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:.85rem;display:none;z-index:20}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+var UPI="9494246392@ptyes",WA="918985814195",NAME="Nellore Desi Bites",PHONE="8985814195";
+var ART={
+vp:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffe9c9"/><ellipse cx="60" cy="84" rx="44" ry="15" fill="#d9993d"/><circle cx="60" cy="64" r="26" fill="#f2b441"/><circle cx="52" cy="58" r="3" fill="#e08d1f"/><circle cx="68" cy="68" r="3" fill="#e08d1f"/><circle cx="63" cy="52" r="2.5" fill="#e08d1f"/><path d="M14 72q46-36 92 0q-10 12-46 12t-46-12z" fill="#e6a84e"/><path d="M28 77q32 8 64 0" stroke="#3f9b3a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="96" cy="98" rx="10" ry="3" fill="#c62828" transform="rotate(-20 96 98)"/></svg>',
+at:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e8f5e9"/><circle cx="60" cy="62" r="50" fill="#fff" stroke="#ddd" stroke-width="2"/><circle cx="46" cy="56" r="22" fill="#e0a030"/><circle cx="76" cy="68" r="22" fill="#d9962a"/><circle cx="40" cy="50" r="2.5" fill="#b9791a"/><circle cx="52" cy="62" r="2.5" fill="#b9791a"/><circle cx="72" cy="62" r="2.5" fill="#b9791a"/><circle cx="82" cy="73" r="2.5" fill="#b9791a"/><path d="M30 44q16-14 32 0" stroke="#3f9b3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 84q16 10 30 0" stroke="#a3261c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ab:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#fff0e0"/><path d="M22 88h76q0 14-38 14t-38-14z" fill="#d9993d"/><rect x="20" y="74" width="80" height="14" rx="7" fill="#7a3e1d"/><path d="M18 68q8 10 17 0t17 0t17 0t17 0t16 0v8h-84z" fill="#4caf50"/><rect x="24" y="60" width="72" height="8" rx="4" fill="#e53935"/><path d="M20 60q0-38 40-38t40 38z" fill="#e6a84e"/><ellipse cx="46" cy="38" rx="4" ry="2" fill="#fff3d6"/><ellipse cx="62" cy="32" rx="4" ry="2" fill="#fff3d6"/><ellipse cx="76" cy="42" rx="4" ry="2" fill="#fff3d6"/></svg>',
+ms:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e8f5e9"/><polygon points="14,96 70,96 42,40" fill="#e9c98a" stroke="#c99a4a" stroke-width="3" transform="translate(30,-4)"/><polygon points="16,92 104,92 60,26" fill="#f3d9a4" stroke="#d6a95a" stroke-width="4"/><polygon points="30,84 90,84 60,40" fill="#7cc36b"/><polygon points="40,80 80,80 60,52" fill="#f2a33a"/><circle cx="54" cy="72" r="4" fill="#e53935"/><circle cx="68" cy="74" r="4" fill="#e53935"/></svg>'
+};
+/* To use real photos: put the image file next to this file and set img:"vadapav.jpg" */
+var MENU=[
+{id:"vp",n:"Vada Pav",d:"Spicy potato fritter in soft pav with chutneys",p:49,img:""},
+{id:"at",n:"Aloo Tikki",d:"Crisp golden potato patties with chutneys",p:29,img:""},
+{id:"ab",n:"Veg Aloo Burger",d:"Potato patty, fresh veggies and sauces",p:59,img:""},
+{id:"ms",n:"Veg Masala Sandwich",d:"Toasted bread with spiced veg filling",p:49,img:""}
+];
+var user=null,cart={},view="menu",oid=0,msgQ="";
+try{user=JSON.parse(localStorage.getItem("ndb_user"))}catch(e){}
+function $(i){return document.getElementById(i)}
+function rs(n){return "\u20b9"+n}
+function total(){return MENU.reduce(function(a,m){return a+m.p*(cart[m.id]||0)},0)}
+function cnt(){var s=0;for(var k in cart)s+=cart[k];return s}
+function pic(m){return '<div class="pic">'+(m.img?'<img src="'+m.img+'" alt="'+m.n+'">':ART[m.id])+'</div>'}
+function toast(t){var x=$("toast");x.textContent=t;x.style.display="block";setTimeout(function(){x.style.display="none"},1800)}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];var y=window.scrollY;render();window.scrollTo(0,y)}
+function login(){
+ var n=$("ln").value.trim(),p=$("lp").value.trim();
+ if(!n||!/^\d{10}$/.test(p)){$("le").textContent="Enter your name and a 10-digit mobile number";return}
+ user={n:n,p:p};try{localStorage.setItem("ndb_user",JSON.stringify(user))}catch(e){}
+ go("menu")
+}
+function logout(){user=null;cart={};try{localStorage.removeItem("ndb_user")}catch(e){}render()}
+function toPay(){if(!cnt())return;oid=Math.floor(1000+Math.random()*9000);go("pay")}
+function link(base){return base+"?pa="+UPI+"&pn="+encodeURIComponent(NAME)+"&am="+total()+".00&cu=INR&tn="+encodeURIComponent("Order "+oid)}
+function copyId(){try{navigator.clipboard.writeText(UPI);toast("UPI ID copied")}catch(e){toast(UPI)}}
+function paid(){
+ var u=$("utr").value.trim();
+ var lines=MENU.filter(function(m){return cart[m.id]}).map(function(m){return cart[m.id]+" x "+m.n+" - "+rs(m.p*cart[m.id])}).join("\n");
+ var msg="New order #"+oid+" - "+NAME+"\n\n"+lines+"\n\nTotal: "+rs(total())+"\nPayment: UPI ("+UPI+")\nTransaction ID: "+(u||"not provided")+"\nName: "+user.n+"\nPhone: "+user.p;
+ msgQ=encodeURIComponent(msg);cart={};go("done")
+}
+function render(){
+ var r=$("app"),h="";
+ if(!user){
+  r.innerHTML='<div class="login"><div><div class="logo">NDB</div><h1 style="text-align:center;margin:0">'+NAME+'</h1><p style="text-align:center;opacity:.9;margin:6px 0 0">Fresh street food, made with love</p></div><div class="box"><h2>Login</h2><input id="ln" placeholder="Your name" autocomplete="name"><input id="lp" type="tel" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"><div class="err" id="le"></div><button class="btn" style="margin-top:0" onclick="login()">Continue</button></div></div>';
+  return;
+ }
+ var hd='<div class="top"><small>Hi, '+user.n+'</small><h1>'+NAME+'</h1><small>Near Aminiya Masjid, Kotamitta Road, Nellore</small></div>';
+ if(view==="menu"){
+  h=hd+'<div class="pad"><div class="banner"><div><b>Open daily</b>11 AM \u2013 11 PM</div><div><b>Ready in</b>15\u201320 min</div></div><h2>Our Menu</h2>';
+  MENU.forEach(function(m){var q=cart[m.id]||0;
+   h+='<div class="card">'+pic(m)+'<div class="info"><h3><span class="veg"></span>'+m.n+'</h3><p>'+m.d+'</p><div class="bot"><span class="pr">'+rs(m.p)+'</span>'+(q?'<div class="qty"><button onclick="chg(\''+m.id+'\',-1)">\u2212</button><span>'+q+'</span><button onclick="chg(\''+m.id+'\',1)">+</button></div>':'<button class="add" onclick="chg(\''+m.id+'\',1)">ADD</button>')+'</div></div></div>'});
+  h+='</div>';
+ }else if(view==="cart"){
+  h=hd+'<div class="pad"><h2>Your Cart</h2>';
+  if(!cnt())h+='<div class="empty">Your cart is empty<br><br><button class="btn alt" onclick="go(\'menu\')">Browse menu</button></div>';
+  else{MENU.forEach(function(m){var q=cart[m.id];if(q)h+='<div class="card">'+pic(m)+'<div class="info"><h3>'+m.n+'</h3><div class="bot" style="margin-top:14px"><span class="pr">'+rs(m.p*q)+'</span><div class="qty"><button onclick="chg(\''+m.id+'\',-1)">\u2212</button><span>'+q+'</span><button onclick="chg(\''+m.id+'\',1)">+</button></div></div></div></div>'});
+   h+='<div class="sum"><div class="row t"><span>Total</span><span>'+rs(total())+'</span></div></div><button class="btn" onclick="toPay()">Proceed to pay \u00b7 '+rs(total())+'</button>'}
+  h+='</div>';
+ }else if(view==="pay"){
+  h=hd+'<div class="pad"><h2>Pay with UPI</h2><div class="sum"><div class="row"><span>Order #'+oid+'</span><span>'+cnt()+' item(s)</span></div><div class="row t"><span>Amount to pay</span><span>'+rs(total())+'</span></div></div><p style="color:var(--muted);font-size:.85rem">Choose your UPI app. The amount is filled in for you.</p><div class="upi"><a href="'+link("tez://upi/pay")+'"><b>\ud83d\udcb3</b>Google Pay</a><a href="'+link("phonepe://pay")+'"><b>\ud83d\udcf1</b>PhonePe</a><a href="'+link("paytmmp://pay")+'"><b>\ud83d\udcb0</b>Paytm</a><a href="'+link("upi://pay")+'"><b>\ud83c\udfe6</b>BHIM</a><a href="'+link("upi://pay")+'" style="grid-column:span 2"><b>\u2795</b>Any other UPI app</a></div><p style="margin:16px 0 0;font-size:.85rem;color:var(--muted)">Or pay to this UPI ID from any app:</p><div class="idbox"><span>'+UPI+'</span><button onclick="copyId()">Copy</button></div><input id="utr" placeholder="UPI transaction ID (optional)"><button class="btn" onclick="paid()">I have paid \u2013 place order</button><button class="btn alt" onclick="go(\'cart\')">Back to cart</button></div>';
+ }else if(view==="done"){
+  h=hd+'<div class="ok"><div class="tick">\u2713</div><h2>Thank you, '+user.n+'!</h2><p>Order #'+oid+' is placed. We will confirm it shortly on WhatsApp or SMS.<br>Estimated time after confirmation: 15\u201320 minutes.</p><p style="color:var(--muted);font-size:.9rem">Tap below to send your order details to the restaurant so we can accept it.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msgQ+'">Send order on WhatsApp</a><a class="btn alt" href="sms:+'+WA+'?body='+msgQ+'">Send by SMS</a><button class="btn alt" onclick="go(\'menu\')">Back to menu</button></div>';
+ }else{
+  h=hd+'<div class="pad"><h2>Profile</h2><div class="sum"><div class="row"><span>Name</span><b>'+user.n+'</b></div><div class="row"><span>Mobile</span><b>'+user.p+'</b></div></div><div class="sum"><div class="row"><span>Mon \u2013 Sun</span><b>11:00 \u2013 23:00</b></div><div class="row"><span>Address</span><b style="text-align:right;max-width:60%">Near Aminiya Masjid, Kotamitta Road, Nellore, Andhra Pradesh</b></div><div class="row"><span>Email</span><b>annuar330@gmail.com</b></div></div><a class="btn" href="tel:'+PHONE+'">Call restaurant</a><a class="btn alt" href="mailto:annuar330@gmail.com">Email us</a><button class="btn alt" onclick="logout()">Logout</button></div>';
+ }
+ if(view==="menu"||view==="cart"||view==="profile"){
+  var n=cnt();
+  h+='<div class="nav"><button class="'+(view==="menu"?"on":"")+'" onclick="go(\'menu\')"><i>\ud83c\udf74</i>Menu</button><button class="'+(view==="cart"?"on":"")+'" onclick="go(\'cart\')"><i>\ud83d\uded2</i>Cart'+(n?'<span class="badge">'+n+'</span>':'')+'</button><button class="'+(view==="profile"?"on":"")+'" onclick="go(\'profile\')"><i>\ud83d\udc64</i>Profile</button></div>';
+ }
+ r.innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
